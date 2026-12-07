@@ -1,0 +1,58 @@
+# Compiled object and dependency files
+*.o
+*.d
+
+# Compiled libraries
+*.a
+*.so
+
+# Build artifacts
+build/
+bin/
+*.elf
+*.hex
+*.bin
+*.map
+
+# SQLite runtime databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Runtime files
+*.log
+*.pid
+/logs/*
+/data/*
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Generated Doxygen documentation
+/docs/html/
+/docs/latex/
+
+# Temporary and backup files
+*.tmp
+*.bak
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Preserve runtime directories
+!/logs/.gitkeep
+!/data/.gitkeep

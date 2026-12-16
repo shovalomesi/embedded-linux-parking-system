@@ -88,6 +88,63 @@ bool is_valid_ipv4(const std::string& address)
            ) == 1;
 }
 
+
+
+/**
+ * @brief Parses a supported logging severity level.
+ *
+ * @param text Input severity string.
+ * @param result Parsed severity on success.
+ * @return true on success, false on invalid input.
+ */
+bool parse_log_level(
+    const std::string& text,
+    LogLevel& result)
+{
+    if (text == "DEBUG") {
+        result = LogLevel::Debug;
+    }
+    else if (text == "INFO") {
+        result = LogLevel::Info;
+    }
+    else if (text == "WARNING") {
+        result = LogLevel::Warning;
+    }
+    else if (text == "ERROR") {
+        result = LogLevel::Error;
+    }
+    else {
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * @brief Parses a boolean configuration value.
+ *
+ * @param text Input boolean string.
+ * @param result Parsed boolean on success.
+ * @return true on success, false on invalid input.
+ */
+bool parse_boolean(
+    const std::string& text,
+    bool& result)
+{
+    if (text == "true") {
+        result = true;
+    }
+    else if (text == "false") {
+        result = false;
+    }
+    else {
+        return false;
+    }
+
+    return true;
+}
+
+
 } // anonymous namespace
 
 bool load_server_config(
@@ -190,13 +247,47 @@ bool load_server_config(
         else if (key == "cities_file") {
             candidate.cities_file = value;
         }
+
         else if (key == "prices_file") {
             candidate.prices_file = value;
+        }
+        else if (key == "log_file") {
+            candidate.log_file = value;
+        }
+        else if (key == "log_level") {
+            if (!parse_log_level(
+                    value, candidate.log_level)) {
+                error_message = prefix + "Invalid log level";
+                return false;
+            }
+        }
+        else if (key == "log_console") {
+            if (!parse_boolean(
+                    value, candidate.log_console)) {
+                error_message = prefix + "Invalid log_console value";
+                return false;
+            }
+        }
+        else if (key == "client_timeout_ms") {
+            unsigned int timeout = 0;
+
+            if (!parse_positive_integer(
+                    value,
+                    static_cast<unsigned int>(
+                        std::numeric_limits<int>::max()),
+                    timeout)) {
+                error_message = prefix + "Invalid client timeout";
+                return false;
+            }
+
+            candidate.client_timeout_ms =
+                static_cast<int>(timeout);
         }
         else {
             error_message = prefix + "Unknown key: " + key;
             return false;
         }
+
     }
 
     if (file.bad() || (file.fail() && !file.eof())) {
@@ -210,7 +301,11 @@ bool load_server_config(
         "port",
         "backlog",
         "cities_file",
-        "prices_file"
+        "prices_file",
+        "log_file",
+        "log_level",
+        "log_console",
+        "client_timeout_ms"
     };
 
     for (const char* key : required_keys) {

@@ -7,6 +7,8 @@
 #ifndef PARKING_SERVER_CONFIG_HPP
 #define PARKING_SERVER_CONFIG_HPP
 
+#include "logger.hpp"
+
 #include <cstdint>
 #include <string>
 
@@ -21,6 +23,11 @@ struct ServerConfig {
     int backlog = 0;
     std::string cities_file;
     std::string prices_file;
+
+    std::string log_file = "logs/server.log";
+    LogLevel log_level = LogLevel::Info;
+    bool log_console = true;
+    int client_timeout_ms = 30000;
 };
 
 /**
